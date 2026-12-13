@@ -16,6 +16,7 @@ Ce dépôt garde les **configs et scripts**, jamais les jeux.
 | 📦 | Releases datées et figées (`scripts/release.sh`) avec liens physiques | ✅ |
 | ⏪ | Retour arrière en une commande (`scripts/rollback.sh`) | ✅ |
 | 🧹 | `.gitignore` anti-ROMs, BIOS, vidéos, images et archives + hook anti-gros fichiers | ✅ |
+| 🔍 | Inventaire en lecture seule : thème, manettes, clavier, jeux et médias par système (`scripts/inventaire-config.sh`, [doc](docs/inventaire.md)) | ✅ |
 | ⌨️ | Clavier intégré du Pi 400 dans EmulationStation et RetroArch | 🔜 |
 | 🎮 | Ménage des jeux, médias et thèmes | 🔜 |
 

@@ -6,6 +6,12 @@ dates et heures de Paris (« AAAA-MM-JJ - HH:MM »).
 
 ## [Non publié]
 
+### Ajouté
+- `scripts/inventaire-config.sh` : inventaire en lecture seule (SSH ou SD montée `ro,noload`) du thème
+  EmulationStation, de `es_input.cfg`, `retroarch.cfg`, `retroarch-joypads/`, autoconfig, layout clavier, et des
+  jeux, gamelists et médias par système. Garde-fous `mountpoint -q`, refus d'un montage rw, valeurs sensibles masquées.
+- `docs/inventaire.md` : utilisation et lecture du rapport.
+
 ## [0.1.0] - 2026-12-13 - 15:15
 
 ### Ajouté
