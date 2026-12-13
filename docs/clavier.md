@@ -66,7 +66,7 @@ Le script **ne modifie rien**. Il affiche :
 | Bloc clavier d'ES incomplet ou faux (ex. pas de `down`, deux boutons sur Entrée) | section 4 + alerte « Entrée absente » / « Touches utilisées deux fois » | installer la config de référence |
 | Clavier jamais configuré dans ES | « Pas de bloc clavier » ; RetroArch garde ses touches d'origine | installer la config de référence |
 | Recopie ES → RetroArch désactivée | `autoconf.cfg` contient `disable = 1` | remettre `disable = "0"` (avec vim) puis installer |
-| Pilote d'entrée de RetroArch | `input_driver` autre que `udev` | remettre `input_driver = "udev"` |
+| Pilote d'entrée de RetroArch | `input_driver` autre que `udev` (souvent `x`, laissé par un « Enregistrer la configuration » de RetroArch) : sans bureau X, RetroArch ne lit plus le clavier | `installer-clavier.sh --appliquer` le remet à `udev` (avec sauvegarde) |
 | Droits sur `/dev/input` | `pi` absent du groupe `input`, ou events illisibles | `sudo usermod -aG input pi` puis redémarrer |
 | Un système redéfinit les touches | « Surcharges par système » non vide | retirer les lignes `input_player1_*` du fichier du système |
 | Clavier non vu par le noyau | aucun périphérique `kbd` | problème matériel ou de câble interne, pas de config |

@@ -16,7 +16,10 @@
 #   3. appelle inputconfiguration.sh de RetroPie, exactement comme le fait ES
 #      après une configuration au clavier : il écrit les touches dans
 #      configs/all/retroarch.cfg ;
-#   4. affiche les différences. Pour revenir en arrière :
+#   4. remet input_driver = "udev" dans retroarch.cfg s'il vaut autre chose
+#      (« x » par exemple, après un « Enregistrer la configuration » de
+#      RetroArch) : sans bureau X, seul udev lit le clavier ;
+#   5. affiche les différences. Pour revenir en arrière :
 #      bash scripts/restaurer-clavier.sh ~/sauvegardes-clavier/<date>
 
 set -euo pipefail
@@ -58,6 +61,12 @@ command -v xmlstarlet >/dev/null || stop "xmlstarlet est nécessaire (installé 
 
 lire_profil "$profil" || stop "profil invalide : $profil"
 
+# Pilote d'entrée de RetroArch : sous RetroPie (pas de bureau X), « udev ».
+# Ligne absente = valeur par défaut de RetroPie, on n'y touche pas.
+pilote_ra="$(sed -n 's/^[[:space:]]*input_driver[[:space:]]*=[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}[[:space:]]*$/\1/p' "$RA_CFG" 2>/dev/null | tail -n 1)"
+corriger_pilote=0
+[[ -n "$pilote_ra" && "$pilote_ra" != "udev" ]] && corriger_pilote=1
+
 if [[ "$(sed -n 's/^[[:space:]]*disable[[:space:]]*=[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}/\1/p' "$AUTOCONF" 2>/dev/null | tail -n 1)" == "1" ]]; then
     stop "$AUTOCONF contient disable = 1 : inputconfiguration.sh ne ferait rien côté RetroArch. Le remettre à 0 d'abord (voir docs/clavier.md)."
 fi
@@ -91,6 +100,11 @@ if [[ "$appliquer" -eq 0 ]]; then
     bloc_xml
     echo
     echo "Puis : $INPUTCONF (met à jour $RA_CFG)."
+    if [[ "$corriger_pilote" -eq 1 ]]; then
+        echo "Puis : input_driver = \"$pilote_ra\" -> \"udev\" dans $RA_CFG (le clavier n'est pas lu sans udev)."
+    else
+        echo "input_driver : ${pilote_ra:-non défini (défaut RetroPie)}, rien à changer."
+    fi
     echo "Pour le faire vraiment : bash $0 --appliquer${1:+ ...}"
     exit 0
 fi
@@ -155,7 +169,16 @@ else
     rm -f "$ES_TEMP"
 fi
 
-# --- 4. Différences -----------------------------------------------------------
+# --- 4. Pilote d'entrée de RetroArch -----------------------------------------
+if [[ "$corriger_pilote" -eq 1 ]]; then
+    reel_ra="$(readlink -f "$RA_CFG")"
+    sed -i 's/^\([[:space:]]*input_driver[[:space:]]*=[[:space:]]*\).*$/\1"udev"/' "$reel_ra"
+    grep -q '^[[:space:]]*input_driver[[:space:]]*=[[:space:]]*"udev"' "$reel_ra" \
+        || stop "input_driver non corrigé dans $reel_ra (sauvegarde : $dossier)."
+    echo "retroarch.cfg : input_driver « $pilote_ra » -> « udev »."
+fi
+
+# --- 5. Différences -----------------------------------------------------------
 echo
 echo "Changements dans retroarch.cfg :"
 ra_sauve="$(awk -F'\t' -v f="$(readlink -f "$RA_CFG")" '$3 == f && $1 == "copie" {print $2}' "$dossier/MANIFEST")"

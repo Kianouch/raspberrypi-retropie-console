@@ -200,7 +200,7 @@ else
         ligne "$cle" "${v:-(non défini → valeur par défaut)}"
     done
     drv="$(valeur_ini "$RA_CFG" input_driver)"
-    [[ -n "$drv" && "$drv" != "udev" ]] && alerte "input_driver = « $drv » : sous RetroPie sans X, « udev » est le pilote attendu pour le clavier."
+    [[ -n "$drv" && "$drv" != "udev" ]] && alerte "input_driver = « $drv » : sous RetroPie sans X, RetroArch ne lit pas le clavier ; « udev » est attendu (installer-clavier.sh --appliquer le corrige, avec sauvegarde)."
     jdrv="$(valeur_ini "$RA_CFG" input_joypad_driver)"
     [[ -n "$jdrv" && "$jdrv" != "udev" ]] && alerte "input_joypad_driver = « $jdrv » (RetroPie met « udev »)."
     hk="$(valeur_ini "$RA_CFG" input_enable_hotkey)"

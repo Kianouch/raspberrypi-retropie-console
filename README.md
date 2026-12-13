@@ -54,13 +54,19 @@ Le fonctionnement détaillé des releases est dans [docs/releases.md](docs/relea
 
 | Version | Date - heure | | Quoi de neuf |
 |---|---|---|---|
-| 🚧 En cours | — | 🔍⌨️🎮🖼️ | Inventaire, clavier AZERTY, manettes prêtes au branchement, jaquettes |
+| 🚧 En cours | — | 🔍⌨️🎮🖼️🔧 | Inventaire, clavier AZERTY (pilote RetroArch remis en udev), manettes prêtes au branchement, jaquettes |
 | [v0.1](https://github.com/Kianouch/raspberrypi-retropie-console/releases/tag/v0.1) | 2026-12-13 - 15:15 | 🌱📦⏪ | Bases du dépôt : README, `.gitignore`, scripts de release et de rollback |
 
 <details>
 <summary>📖 Tout le détail</summary>
 
 ### 🚧 En cours (non publié)
+
+**Corrigé**
+- `installer-clavier.sh` remet `input_driver = "udev"` dans `retroarch.cfg` s'il vaut autre chose (`x` : RetroArch
+  ne lit pas le clavier sans bureau X), après sauvegarde ; `diag-clavier.sh` indique ce remède.
+- `inventaire-config.sh` : sur une carte lue depuis un autre PC, les liens absolus sont suivis dans la carte et ne
+  sont plus signalés « LIEN CASSÉ » ou « absent » à tort.
 
 **Ajouté**
 - `scripts/inventaire-config.sh` : inventaire en lecture seule (SSH ou SD montée `ro,noload`) du thème

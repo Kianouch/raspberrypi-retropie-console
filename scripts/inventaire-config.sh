@@ -92,15 +92,45 @@ masquer() {
 # Lignes non vides et non commentées d'un fichier "clé = valeur"
 actives() { grep -vE '^[[:space:]]*(#|$)' "$1" 2>/dev/null | masquer; }
 
+# Chemin réel d'un chemin de la carte, liens suivis À L'INTÉRIEUR de la racine.
+# Sur une carte montée sur un autre PC, un lien absolu (/opt/retropie/...) vise
+# sinon le PC hôte : il paraîtrait cassé alors qu'il marche sur le Pi.
+#   resoudre /home/pi/.config/retroarch/autoconfig  ->  $R/opt/retropie/configs/all/retroarch/autoconfig
+resoudre() {
+    local p=$1
+    [ -z "$R" ] && { printf '%s' "$p"; return; }
+    local reste=${p#/} cur="" comp cible n=0
+    while [ -n "$reste" ]; do
+        comp=${reste%%/*}
+        if [ "$comp" = "$reste" ]; then reste=""; else reste=${reste#*/}; fi
+        case $comp in
+            ""|.) continue ;;
+            ..)   cur=${cur%/*}; continue ;;
+        esac
+        if [ -L "$R$cur/$comp" ]; then
+            n=$((n + 1)); [ "$n" -gt 40 ] && break       # boucle de liens
+            cible=$(readlink "$R$cur/$comp")
+            case $cible in /*) cur="" ;; esac
+            reste=${cible#/}${reste:+/$reste}
+        else
+            cur="$cur/$comp"
+        fi
+    done
+    printf '%s%s' "$R" "${cur:-/}"
+}
+
 # Décrit un chemin (fichier, lien, dossier, absent)
 decrire() {
-    local f=$1
+    local f=$1 g
+    g=$(resoudre "$(rel "$f")")
     if [ -L "$f" ]; then
-        printf '%s -> %s%s\n' "$(rel "$f")" "$(readlink "$f")" "$([ -e "$f" ] || echo '  (LIEN CASSÉ)')"
-    elif [ -f "$f" ]; then
-        printf '%s  (%s octets, modifié %s)\n' "$(rel "$f")" "$(stat -c %s "$f")" "$(stat -c %y "$f" | cut -d. -f1)"
-    elif [ -d "$f" ]; then
-        printf '%s/  (dossier, %s entrées)\n' "$(rel "$f")" "$(find "$f" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l)"
+        printf '%s -> %s%s\n' "$(rel "$f")" "$(readlink "$f")" "$([ -e "$g" ] || echo '  (LIEN CASSÉ)')"
+    elif [ -f "$g" ]; then
+        printf '%s  (%s octets, modifié %s)%s\n' "$(rel "$f")" "$(stat -c %s "$g")" "$(stat -c %y "$g" | cut -d. -f1)" \
+            "$([ "$g" != "$f" ] && printf '  = %s' "$(rel "$g")")"
+    elif [ -d "$g" ]; then
+        printf '%s/  (dossier, %s entrées)%s\n' "$(rel "$f")" "$(find "$g" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l)" \
+            "$([ "$g" != "$f" ] && printf '  = %s' "$(rel "$g")")"
     else
         printf '%s  (absent)\n' "$(rel "$f")"
     fi
@@ -108,8 +138,10 @@ decrire() {
 
 # Affiche un fichier entier, indenté, valeurs sensibles masquées
 montrer() {
+    local g
     decrire "$1"
-    [ -f "$1" ] && sed 's/^/    /' "$1" | masquer
+    g=$(resoudre "$(rel "$1")")
+    [ -f "$g" ] && sed 's/^/    /' "$g" | masquer
     return 0
 }
 
@@ -223,10 +255,16 @@ done
 
 titre "4. RetroArch : manettes (retroarch-joypads et autoconfig)"
 
-for d in "$ALL/retroarch-joypads" "$ALL/retroarch/autoconfig" "$HOME_PI/.config/retroarch/autoconfig"; do
-    stitre "$(rel "$d")"
-    decrire "$d"
+DEJA_LUS=" "
+for d0 in "$ALL/retroarch-joypads" "$ALL/retroarch/autoconfig" "$HOME_PI/.config/retroarch/autoconfig"; do
+    stitre "$(rel "$d0")"
+    decrire "$d0"
+    d=$(resoudre "$(rel "$d0")")
     [ -d "$d" ] || continue
+    case "$DEJA_LUS" in
+        *" $d "*) echo "    (même dossier que $(rel "$d"), déjà listé)"; continue ;;
+    esac
+    DEJA_LUS="$DEJA_LUS$d "
     while IFS= read -r f; do
         dev=$(sed -n 's/^[[:space:]]*input_device[[:space:]]*=[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}.*/\1/p' "$f" | head -n1)
         drv=$(sed -n 's/^[[:space:]]*input_driver[[:space:]]*=[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}.*/\1/p' "$f" | head -n1)

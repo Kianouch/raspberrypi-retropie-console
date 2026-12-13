@@ -6,6 +6,14 @@ dates et heures de Paris (« AAAA-MM-JJ - HH:MM »).
 
 ## [Non publié]
 
+### Corrigé
+- `scripts/installer-clavier.sh` : remet `input_driver = "udev"` dans `retroarch.cfg` quand il vaut autre chose
+  (`x` trouvé sur une vraie carte : RetroArch ne lit alors pas le clavier sans bureau X), après sauvegarde ;
+  la simulation l'annonce. `scripts/diag-clavier.sh` indique ce remède dans son alerte.
+- `scripts/inventaire-config.sh` : sur une carte lue depuis un autre PC, les liens absolus
+  (`retroarch-joypads`, `~/.config/retroarch`, `~/.emulationstation`) sont suivis à l'intérieur de la carte ;
+  ils ne sont plus signalés « LIEN CASSÉ » ou « absent » à tort, et un dossier vu par deux liens n'est listé qu'une fois.
+
 ### Ajouté
 - `scripts/inventaire-config.sh` : inventaire en lecture seule (SSH ou SD montée `ro,noload`) du thème
   EmulationStation, de `es_input.cfg`, `retroarch.cfg`, `retroarch-joypads/`, autoconfig, layout clavier, et des
