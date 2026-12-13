@@ -19,6 +19,14 @@ dates et heures de Paris (« AAAA-MM-JJ - HH:MM »).
 - `scripts/installer-clavier.sh` : installation avec sauvegarde, simulation par défaut, recopie vers RetroArch
   via `inputconfiguration.sh` de RetroPie ; `scripts/restaurer-clavier.sh` pour revenir en arrière.
 - `docs/clavier.md` : fonctionnement, pistes, touches, tests, ce qui reste à vérifier sur la machine.
+- `config/manettes/` : 53 profils RetroArch (autoconfig udev) et les blocs EmulationStation correspondants pour
+  les manettes Xbox, PlayStation, Switch, 8BitDo et SNES USB génériques, avec les raccourcis RetroPie (Select = hotkey).
+- `scripts/installer-manettes.sh` : ajoute les profils manquants, simulation par défaut, sauvegarde ; ne remplace
+  jamais un profil existant et laisse de côté tout profil qui viserait une manette déjà configurée (sticks arcade
+  prioritaires) ; `scripts/restaurer-manettes.sh` pour revenir en arrière.
+- `scripts/identifier-manette.sh` : nom, identifiants USB et profil choisi de chaque manette branchée (lecture seule).
+- `scripts/generer-manettes.py` : régénère les profils depuis libretro/retroarch-joypad-autoconfig.
+- `docs/manettes.md` : manettes couvertes, priorité arcade, manettes SNES sans fil miadore, ce qui reste à tester.
 
 ## [0.1] - 2026-12-13 - 15:15
 

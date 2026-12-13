@@ -18,7 +18,8 @@ Ce dépôt garde les **configs et scripts**, jamais les jeux.
 | 🧹 | `.gitignore` anti-ROMs, BIOS, vidéos, images et archives + hook anti-gros fichiers | ✅ |
 | 🔍 | Inventaire en lecture seule : thème, manettes, clavier, jeux et médias par système (`scripts/inventaire-config.sh`, [doc](docs/inventaire.md)) | ✅ |
 | ⌨️ | Clavier AZERTY du Pi 400 dans EmulationStation et RetroArch : diagnostic, config de référence, installation avec sauvegarde et retour arrière (`scripts/diag-clavier.sh`, `scripts/installer-clavier.sh`, [doc](docs/clavier.md)) | ✅ |
-| 🎮 | Ménage des jeux, médias et thèmes | 🔜 |
+| 🎮 | Manettes classiques (Xbox, PlayStation, Switch, 8BitDo, SNES USB) prêtes au branchement, sticks arcade prioritaires (`scripts/installer-manettes.sh`, [doc](docs/manettes.md)) | ✅ |
+| 🧹 | Ménage des jeux, médias et thèmes | 🔜 |
 
 ## 🚀 Installation
 
@@ -36,9 +37,17 @@ bash scripts/diag-clavier.sh                  # comprendre (ne modifie rien)
 bash scripts/installer-clavier.sh --appliquer # installer, avec sauvegarde
 ```
 
+Manettes, en SSH sur le Pi (EmulationStation quitté) :
+
+```bash
+bash scripts/installer-manettes.sh              # simuler : ce qui serait ajouté, ce qui est gardé
+bash scripts/installer-manettes.sh --appliquer  # ajouter, avec sauvegarde
+bash scripts/identifier-manette.sh              # quelle manette est branchée, quel profil la prend
+```
+
 Le fonctionnement détaillé des releases est dans [docs/releases.md](docs/releases.md).
 
-🙏 Merci à [RetroPie](https://retropie.org.uk/) et [RetroArch](https://www.retroarch.com/) · Licence [MIT](LICENSE).
+🙏 Merci à [RetroPie](https://retropie.org.uk/), [RetroArch](https://www.retroarch.com/) et ses [profils de manettes](https://github.com/libretro/retroarch-joypad-autoconfig) (MIT) · Licence [MIT](LICENSE).
 
 ## 📜 Changelog
 
