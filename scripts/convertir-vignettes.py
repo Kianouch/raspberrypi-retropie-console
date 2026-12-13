@@ -13,9 +13,12 @@ Usage :
 
 Entrée : <vignettes>/<playlist RetroArch>/{Named_Boxarts,Named_Snaps,Named_Titles}/<libellé>.png
 Sortie : downloaded_media/<système>/covers/<rom>.png       jaquette (écran-titre à défaut)
-         downloaded_media/<système>/screenshots/<rom>.png  capture (écran-titre à défaut)
-         gamelist.xml : <image> = jaquette, <thumbnail> = capture ; <marquee> intact
-                        (sauf --titre-en-marquee, et seulement s'il est vide).
+         downloaded_media/<système>/screenshots/<rom>.png  capture
+         gamelist.xml, par défaut on COMBLE LES TROUS seulement : <thumbnail> vide = jaquette,
+         <image> vide = capture (sinon jaquette). Une balise déjà remplie (capture Skyscraper…) ne bouge pas.
+         <video> et les vidéos ne sont JAMAIS touchées : l'aperçu vidéo en navigation reste.
+         <marquee> intact (sauf --titre-en-marquee, et seulement s'il est vide).
+         --jaquette-principale : jaquette en <image> et capture en <thumbnail>, même si remplies.
 
 Appariement vignette <-> jeu, du plus sûr au moins sûr (un jeu, une vignette, sinon rien) :
   1. config/vignettes-correspondances.json (ou --correspondances) : "système|rom" -> libellé ;
@@ -385,7 +388,8 @@ def main():
     ap.add_argument("--playlists", help="dossier des playlists Lakka .lpl (appariement par nom de ROM)")
     ap.add_argument("--correspondances", default=os.path.join(DEPOT, "config", "vignettes-correspondances.json"))
     ap.add_argument("--approche", action="store_true", help="appliquer aussi les noms proches (≥ 0,88)")
-    ap.add_argument("--garder-existant", action="store_true", help="ne remplir que les balises vides")
+    ap.add_argument("--jaquette-principale", action="store_true",
+                    help="jaquette en <image> et capture en <thumbnail> même si déjà remplies (les vidéos restent)")
     ap.add_argument("--titre-en-marquee", action="store_true", help="écran-titre dans <marquee> s'il est vide")
     ap.add_argument("--remplacer-fichiers", action="store_true", help="remplacer un média existant (sauvegardé)")
     ap.add_argument("--systemes", help="limiter à ces systèmes RetroPie, séparés par des virgules")
@@ -460,6 +464,7 @@ def main():
                 dm = f"{pre}/downloaded_media/{sysname}"
                 modele = os.path.dirname(gl)
                 modif = False
+                videos_avant = [ET.tostring(v) for v in rx.iter("video")]
                 for s in sorted(res, key=str.casefold):
                     lab, niveau = res[s]
                     g = jeux_xml[s]
@@ -468,14 +473,26 @@ def main():
                     titre = img.get("Named_Titles", {}).get(lab)
                     cover = box or titre
                     second = snap or (titre if cover != titre else None)
+                    if args.jaquette_principale:
+                        # jaquette en image principale, capture en vignette (remplace l'existant)
+                        plan = [(cover, "covers", "image", False), (second, "screenshots", "thumbnail", False)]
+                    else:
+                        # par défaut : on comble les trous, rien d'existant ne bouge (vidéos comprises).
+                        # <thumbnail> = jaquette (convention Skyscraper) ; <image> = capture, sinon jaquette.
+                        plan = [(cover, "covers", "thumbnail", True),
+                                (snap, "screenshots", "image", True) if snap else (cover, "covers", "image", True)]
                     notes = []
-                    for src, sous, tag in ((cover, "covers", "image"), (second, "screenshots", "thumbnail")):
+                    for src, sous, tag, combler in plan:
                         if not src:
+                            continue
+                        el = g.find(tag)
+                        if combler and el is not None and (el.text or "").strip():
+                            notes.append(f"{tag}:déjà là")
                             continue
                         pi = f"{dm}/{sous}/{s}.png"
                         etat = E.copier(src, R.disque(pi), args.remplacer_fichiers, modele)
                         total["fichiers"] += etat in ("créé", "remplacé")
-                        if poser_balise(g, tag, pi, args.garder_existant) is not None:
+                        if poser_balise(g, tag, pi, False) is not None:
                             modif = True
                             total["balises"] += 1
                         notes.append(f"{tag}:{etat}")
@@ -502,6 +519,8 @@ def main():
                 if restes:
                     print(f"  · vignettes sans jeu ici : {len(restes)} ({', '.join(restes[:6])}"
                           + (" …)" if len(restes) > 6 else ")"))
+                if [ET.tostring(v) for v in rx.iter("video")] != videos_avant:
+                    stop(f"{gl} : les balises <video> auraient changé, refusé.")   # ne doit jamais arriver
                 if modif:
                     E.gamelist(gl, arbre)
     finally:

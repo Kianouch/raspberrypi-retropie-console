@@ -84,8 +84,9 @@ Le fonctionnement détaillé des releases est dans [docs/releases.md](docs/relea
 - `scripts/generer-manettes.py` : régénère les profils depuis libretro/retroarch-joypad-autoconfig.
 - `docs/manettes.md` : manettes couvertes, priorité arcade, manettes SNES sans fil miadore, ce qui reste à tester.
 - `scripts/convertir-vignettes.py` : range des vignettes libretro-thumbnails (format RetroArch/Lakka) dans
-  `downloaded_media/<système>/{covers,screenshots}` et les branche dans les `gamelist.xml` (jaquette en `<image>`,
-  capture en `<thumbnail>`, écran-titre en `<marquee>` sur option). Appariement par ROM des playlists Lakka, par nom
+  `downloaded_media/<système>/{covers,screenshots}` et les branche dans les `gamelist.xml` en comblant seulement
+  les balises vides (jaquette en `<thumbnail>`, capture en `<image>`) ; `<video>` et vidéos jamais touchées, l'aperçu
+  vidéo en navigation reste ; `--jaquette-principale` pour mettre la jaquette en image principale. Appariement par ROM des playlists Lakka, par nom
   ou à la main (`config/vignettes-correspondances.json`). Simulation par défaut, garde `mountpoint`, aucune écriture
   hors de la carte, aucun média écrasé, sauvegarde des gamelists et `--restaurer`.
 - `docs/vignettes.md` : utilisation, options, appariement et garde-fous.
