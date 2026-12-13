@@ -44,6 +44,6 @@ Le fonctionnement détaillé des releases est dans [docs/releases.md](docs/relea
 
 | Version | Date - heure | | Quoi de neuf |
 |---|---|---|---|
-| v0.1.0 | 2026-12-13 - 15:15 | 🌱📦⏪ | Bases du dépôt : README, `.gitignore`, scripts de release et de rollback |
+| v0.1 | 2026-12-13 - 15:15 | 🌱📦⏪ | Bases du dépôt : README, `.gitignore`, scripts de release et de rollback |
 
 Détails dans [CHANGELOG.md](CHANGELOG.md).

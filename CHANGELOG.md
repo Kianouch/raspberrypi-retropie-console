@@ -20,7 +20,7 @@ dates et heures de Paris (« AAAA-MM-JJ - HH:MM »).
   via `inputconfiguration.sh` de RetroPie ; `scripts/restaurer-clavier.sh` pour revenir en arrière.
 - `docs/clavier.md` : fonctionnement, pistes, touches, tests, ce qui reste à vérifier sur la machine.
 
-## [0.1.0] - 2026-12-13 - 15:15
+## [0.1] - 2026-12-13 - 15:15
 
 ### Ajouté
 - README en français : objectif, fonctionnalités, installation, changelog.
@@ -31,5 +31,5 @@ dates et heures de Paris (« AAAA-MM-JJ - HH:MM »).
 - `scripts/pre-commit` : hook git qui refuse les fichiers de plus de 5 Mo.
 - `docs/releases.md` : fonctionnement détaillé des releases.
 
-[Non publié]: https://github.com/Kianouch/raspberrypi-retropie-console/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Kianouch/raspberrypi-retropie-console/releases/tag/v0.1.0
+[Non publié]: https://github.com/Kianouch/raspberrypi-retropie-console/compare/v0.1...HEAD
+[0.1]: https://github.com/Kianouch/raspberrypi-retropie-console/releases/tag/v0.1
