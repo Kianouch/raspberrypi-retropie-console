@@ -11,6 +11,14 @@ dates et heures de Paris (« AAAA-MM-JJ - HH:MM »).
   EmulationStation, de `es_input.cfg`, `retroarch.cfg`, `retroarch-joypads/`, autoconfig, layout clavier, et des
   jeux, gamelists et médias par système. Garde-fous `mountpoint -q`, refus d'un montage rw, valeurs sensibles masquées.
 - `docs/inventaire.md` : utilisation et lecture du rapport.
+- `scripts/diag-clavier.sh` : diagnostic du clavier en lecture seule (modèle, `lsusb`, périphériques d'entrée,
+  disposition, `es_input.cfg`, `retroarch.cfg`, surcharges par système, `autoconf.cfg`, logs) avec une liste
+  d'anomalies ; signale une disposition déclarée autre que `fr`.
+- `config/clavier-reference.conf` : config clavier de référence pour EmulationStation et RetroArch, pensée pour
+  le clavier AZERTY (lettres identiques en AZERTY et QWERTY, aucun raccourci RetroArch par défaut).
+- `scripts/installer-clavier.sh` : installation avec sauvegarde, simulation par défaut, recopie vers RetroArch
+  via `inputconfiguration.sh` de RetroPie ; `scripts/restaurer-clavier.sh` pour revenir en arrière.
+- `docs/clavier.md` : fonctionnement, pistes, touches, tests, ce qui reste à vérifier sur la machine.
 
 ## [0.1.0] - 2026-12-13 - 15:15
 
