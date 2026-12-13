@@ -1,0 +1,22 @@
+# Rien de privé ni de lourd dans ce dépôt
+roms/
+BIOS/
+bios/
+*.zip
+*.7z
+*.iso
+*.chd
+*.cue
+*.bin
+*.img
+*.mp4
+*.mkv
+downloaded_media/
+downloaded_images/
+gamelists/
+screenshots/
+releases/
+archive/
+sauvegardes-clavier/
+*.log
+.env
