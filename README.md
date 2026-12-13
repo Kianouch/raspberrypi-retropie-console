@@ -19,6 +19,7 @@ Ce dépôt garde les **configs et scripts**, jamais les jeux.
 | 🔍 | Inventaire en lecture seule : thème, manettes, clavier, jeux et médias par système (`scripts/inventaire-config.sh`, [doc](docs/inventaire.md)) | ✅ |
 | ⌨️ | Clavier AZERTY du Pi 400 dans EmulationStation et RetroArch : diagnostic, config de référence, installation avec sauvegarde et retour arrière (`scripts/diag-clavier.sh`, `scripts/installer-clavier.sh`, [doc](docs/clavier.md)) | ✅ |
 | 🎮 | Manettes classiques (Xbox, PlayStation, Switch, 8BitDo, SNES USB) prêtes au branchement, sticks arcade prioritaires (`scripts/installer-manettes.sh`, [doc](docs/manettes.md)) | ✅ |
+| 🖼️ | Jaquettes et captures RetroArch/Lakka rangées pour EmulationStation et branchées dans les gamelists (`scripts/convertir-vignettes.py`, [doc](docs/vignettes.md)) | ✅ |
 | 🧹 | Ménage des jeux, médias et thèmes | 🔜 |
 
 ## 🚀 Installation
@@ -53,7 +54,7 @@ Le fonctionnement détaillé des releases est dans [docs/releases.md](docs/relea
 
 | Version | Date - heure | | Quoi de neuf |
 |---|---|---|---|
-| 🚧 En cours | — | 🔍⌨️🎮 | Inventaire, clavier AZERTY, manettes prêtes au branchement |
+| 🚧 En cours | — | 🔍⌨️🎮🖼️ | Inventaire, clavier AZERTY, manettes prêtes au branchement, jaquettes |
 | [v0.1](https://github.com/Kianouch/raspberrypi-retropie-console/releases/tag/v0.1) | 2026-12-13 - 15:15 | 🌱📦⏪ | Bases du dépôt : README, `.gitignore`, scripts de release et de rollback |
 
 <details>
@@ -82,6 +83,12 @@ Le fonctionnement détaillé des releases est dans [docs/releases.md](docs/relea
 - `scripts/identifier-manette.sh` : nom, identifiants USB et profil choisi de chaque manette branchée (lecture seule).
 - `scripts/generer-manettes.py` : régénère les profils depuis libretro/retroarch-joypad-autoconfig.
 - `docs/manettes.md` : manettes couvertes, priorité arcade, manettes SNES sans fil miadore, ce qui reste à tester.
+- `scripts/convertir-vignettes.py` : range des vignettes libretro-thumbnails (format RetroArch/Lakka) dans
+  `downloaded_media/<système>/{covers,screenshots}` et les branche dans les `gamelist.xml` (jaquette en `<image>`,
+  capture en `<thumbnail>`, écran-titre en `<marquee>` sur option). Appariement par ROM des playlists Lakka, par nom
+  ou à la main (`config/vignettes-correspondances.json`). Simulation par défaut, garde `mountpoint`, aucune écriture
+  hors de la carte, aucun média écrasé, sauvegarde des gamelists et `--restaurer`.
+- `docs/vignettes.md` : utilisation, options, appariement et garde-fous.
 
 ### 🌱 [v0.1](https://github.com/Kianouch/raspberrypi-retropie-console/releases/tag/v0.1) · 2026-12-13 - 15:15
 

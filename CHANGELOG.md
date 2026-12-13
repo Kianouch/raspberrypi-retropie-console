@@ -27,6 +27,12 @@ dates et heures de Paris (« AAAA-MM-JJ - HH:MM »).
 - `scripts/identifier-manette.sh` : nom, identifiants USB et profil choisi de chaque manette branchée (lecture seule).
 - `scripts/generer-manettes.py` : régénère les profils depuis libretro/retroarch-joypad-autoconfig.
 - `docs/manettes.md` : manettes couvertes, priorité arcade, manettes SNES sans fil miadore, ce qui reste à tester.
+- `scripts/convertir-vignettes.py` : range des vignettes libretro-thumbnails (format RetroArch/Lakka) dans
+  `downloaded_media/<système>/{covers,screenshots}` et les branche dans les `gamelist.xml` (jaquette en `<image>`,
+  capture en `<thumbnail>`, écran-titre en `<marquee>` sur option). Appariement par ROM des playlists Lakka, par nom
+  ou à la main (`config/vignettes-correspondances.json`). Simulation par défaut, garde `mountpoint`, aucune écriture
+  hors de la carte, aucun média écrasé, sauvegarde des gamelists et `--restaurer`.
+- `docs/vignettes.md` : utilisation, options, appariement et garde-fous.
 
 ## [0.1] - 2026-12-13 - 15:15
 
