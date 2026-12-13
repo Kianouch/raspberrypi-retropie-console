@@ -1,0 +1,21 @@
+# Changelog
+
+Toutes les évolutions notables de ce projet sont notées ici.
+Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/),
+dates et heures de Paris (« AAAA-MM-JJ - HH:MM »).
+
+## [Non publié]
+
+## [0.1.0] - 2026-12-13 - 15:15
+
+### Ajouté
+- README en français : objectif, fonctionnalités, installation, changelog.
+- `.gitignore` excluant ROMs, BIOS, vidéos, images, archives, sauvegardes, playlists et releases locales.
+- `scripts/release.sh "note"` : release figée `releases/AAAA-MM-JJ_HHMM/` en lecture seule, liens physiques
+  vers la précédente, symlink `current`, élagage `KEEP=3` vers `archive/` sans jamais toucher la cible de `current`.
+- `scripts/rollback.sh` : repointe `current` vers la release précédente ou une release précise ; `--list`.
+- `scripts/pre-commit` : hook git qui refuse les fichiers de plus de 5 Mo.
+- `docs/releases.md` : fonctionnement détaillé des releases.
+
+[Non publié]: https://github.com/Kianouch/raspberrypi-retropie-console/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Kianouch/raspberrypi-retropie-console/releases/tag/v0.1.0

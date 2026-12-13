@@ -1,0 +1,98 @@
+# ---------------------------------------------------------------
+# Rien de lourd ni de privé dans ce dépôt.
+# ---------------------------------------------------------------
+
+# Releases figées et archives locales (gérées par release.sh)
+/releases/
+/current
+/archive/
+
+# ROMs et BIOS
+roms/
+BIOS/
+bios/
+*.nes
+*.smc
+*.sfc
+*.gb
+*.gbc
+*.gba
+# .md = ROM Mega Drive… mais on garde la doc
+*.md
+!/*.md
+!docs/**/*.md
+!work/**/*.md
+*.gen
+*.smd
+*.sms
+*.gg
+*.n64
+*.z64
+*.v64
+*.nds
+*.lnx
+*.st
+*.msa
+*.cue
+*.bin
+*.iso
+*.img
+*.chd
+*.cso
+*.pbp
+*.gdi
+*.cdi
+*.rom
+
+# Archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.xz
+*.bz2
+
+# Vidéos
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+
+# Images (captures, jaquettes, marquees, médias téléchargés)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+downloaded_media/
+downloaded_images/
+snap/
+screenshots/
+marquees/
+videos/
+
+# Sauvegardes, états et playlists perso
+*.srm
+*.sav
+*.state
+*.state[0-9]*
+*.lpl
+saves/
+states/
+playlists/
+
+# Gros fichiers : git ne filtre pas par taille,
+# voir scripts/pre-commit (refuse tout fichier > 5 Mo).
+
+# Divers
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db

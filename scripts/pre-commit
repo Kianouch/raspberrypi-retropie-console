@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Hook git : refuse les fichiers de plus de MAX_MB Mo (5 par défaut).
+# Installation : ln -s ../../scripts/pre-commit .git/hooks/pre-commit
+set -euo pipefail
+MAX_MB="${MAX_MB:-5}"
+max=$(( MAX_MB * 1024 * 1024 ))
+bad=0
+while IFS= read -r -d '' f; do
+  [[ -f "$f" ]] || continue
+  size=$(stat -c %s "$f")
+  if (( size > max )); then
+    echo "❌ $f fait $(awk -v s="$size" 'BEGIN{printf "%.1f", s/1048576}') Mo (> $MAX_MB Mo)" >&2
+    bad=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=AM -z)
+(( bad == 0 )) || { echo "Commit refusé : gros fichier. Ajoute-le au .gitignore." >&2; exit 1; }
